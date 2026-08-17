@@ -1,0 +1,13 @@
+snapshots:
+  - name: dim_customers
+    relation: ref('eph_customers')
+    config:
+      schema: gold
+      database: retail
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: customer_updated_timestamp
+      #if we have multiple updated records for the same customer_id, we will use the latest record based on the updated_at timestamp
+      dbt_valid_to_current: "to_date('9999-12-31')" # Specifies that current records should have `dbt_valid_to` set to `'9999-12-31'` instead of `NULL`.
+      # using this one as we are performing SCD type-2
+      

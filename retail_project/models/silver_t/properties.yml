@@ -1,0 +1,18 @@
+#dbt test part
+# null - do not want nulls, unique - every primary key should be unique
+models:
+    - name : products_t
+      columns: 
+       - name : product_id
+         data_tests:
+                - not_null
+                - unique:
+                    config:
+                        where: "price > 0"
+
+    - name : orders_t
+      columns: 
+       - name : order_id
+         data_tests:
+                - not_null
+                - unique
